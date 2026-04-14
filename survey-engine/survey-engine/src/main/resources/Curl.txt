@@ -1,0 +1,13 @@
+curl -X POST http://localhost:8080/api/survey/next \
+     -H "Content-Type: application/json" \
+     -d '{}'
+
+
+curl -X POST http://localhost:8080/api/survey/next \
+     -H "Content-Type: application/json" \
+     -d '{"currentNodeId": "TRIGGER_Q1", "answers": {"TRIGGER_Q1": "YES"}}'
+
+
+curl -X POST http://localhost:8080/api/survey/next \
+     -H "Content-Type: application/json" \
+     -d '{"currentNodeId": "BLOCK_A", "answers": {"TRIGGER_Q1": "YES", "Q2a": 2, "Q2b": 4, "Q2c": 0}}'

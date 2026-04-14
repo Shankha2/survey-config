@@ -1,0 +1,73 @@
+{
+  "surveyId": "business_survey_v1",
+  "startNodeId": "TRIGGER_Q1",
+  "nodes": [
+    {
+      "id": "TRIGGER_Q1",
+      "type": "QUESTION",
+      "text": "Are you a business owner?",
+      "transitions": [
+        { "condition": "#answers['TRIGGER_Q1'] == 'YES'", "nextNodeId": "BLOCK_A" },
+        { "condition": "#answers['TRIGGER_Q1'] == 'NO'", "nextNodeId": "BLOCK_B" }
+      ]
+    },
+    {
+      "id": "BLOCK_A",
+      "type": "PARALLEL_BLOCK",
+      "title": "Small Business Questions",
+      "questions": [
+        { "id": "Q2a", "text": "Full-time employees?" },
+        { "id": "Q2b", "text": "Part-time employees?" },
+        { "id": "Q2c", "text": "Contractors?" }
+      ],
+      "transitions": [
+        { "condition": "true", "nextNodeId": "EVAL_A" }
+      ]
+    },
+    {
+      "id": "BLOCK_B",
+      "type": "PARALLEL_BLOCK",
+      "title": "General Questions",
+      "questions": [
+        { "id": "Scope", "text": "Project Scope (High/Med/Low)?" },
+        { "id": "Timeline", "text": "Timeline in months?" }
+      ],
+      "transitions": [
+        { "condition": "true", "nextNodeId": "EVAL_B" }
+      ]
+    },
+    {
+      "id": "EVAL_A",
+      "type": "EVALUATOR",
+      "expression": "(#answers['Q2a'] * 1) + (#answers['Q2b'] * 0.5) + (#answers['Q2c'] * 0)",
+      "transitions": [
+        { "condition": "#score >= 10", "nextNodeId": "END_SURVEY" },
+        { "condition": "#score < 10", "nextNodeId": "NODE_C" }
+      ]
+    },
+    {
+      "id": "EVAL_B",
+      "type": "EVALUATOR",
+      "expression": "0", 
+      "transitions": [
+        { "condition": "#answers['Timeline'] > 6 or #answers['Scope'] == 'High'", "nextNodeId": "NODE_C" },
+        { "condition": "#answers['Timeline'] <= 6 and (#answers['Scope'] == 'Low' or #answers['Scope'] == 'Med')", "nextNodeId": "END_SURVEY" }
+      ]
+    },
+    {
+      "id": "NODE_C",
+      "type": "PARALLEL_BLOCK",
+      "title": "Security Review",
+      "questions": [
+        { "id": "Q_Sec1", "text": "Upload security compliance certificate." }
+      ],
+      "transitions": [
+        { "condition": "true", "nextNodeId": "END_SURVEY" }
+      ]
+    },
+    {
+      "id": "END_SURVEY",
+      "type": "END"
+    }
+  ]
+}
